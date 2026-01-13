@@ -1,0 +1,99 @@
+{
+  "name": "embed-editor",
+  "displayName": "Embed Editor",
+  "description": "Visual editor to create, edit and convert embeds between JSON",
+  "version": "1.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "publisher": "Raveec",
+  "license": "MIT",
+  "icon": "img/icon.png",
+  "categories": [
+    "Formatters",
+    "Visualization"
+  ],
+  "repository": {
+    "url": "https://github.com/Raveec/embed-editor",
+    "type": "git"
+  },
+  "homepage": "https://github.com/Raveec/embed-editor",
+  "activationEvents": [
+    "onEditorContextMenu"
+  ],
+  "keywords": [
+    "editor"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "discordEmbed.openEditor",
+        "title": "Embed: Open Visual Editor"
+      },
+      {
+        "command": "discordEmbed.openEditorFromSelection",
+        "title": "Embed: Open from Selection"
+      },
+      {
+        "command": "discordEmbed.insertEmbed",
+        "title": "Embed: Insert Template"
+      },
+      {
+        "command": "discordEmbed.copyAs",
+        "title": "Embed: Copy as Format"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "discordEmbed.openEditorFromSelection",
+          "group": "navigation",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "discordEmbed.insertEmbed",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "discordEmbed.openEditorFromSelection",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "editorTextFocus && editorHasSelection"
+      }
+    ],
+    "configuration": {
+      "title": "Embed Editor",
+      "properties": {
+        "discordEmbed.defaultFormat": {
+          "type": "string",
+          "enum": [
+            "json",
+            "discord.js",
+            "discord.py"
+          ],
+          "default": "json",
+          "description": "Default format for generated code"
+        },
+        "discordEmbed.showPreview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show style preview"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^16.0.0",
+    "typescript": "^4.9.0"
+  }
+}
